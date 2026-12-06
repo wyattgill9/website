@@ -68,7 +68,7 @@ const CURRENTLY: [string, string[]][] = [
 
 const FAVORITES: { label: string; profile?: [string, string]; items: string[] }[] = [
     { label: "Book", items: ["The Wind-Up Bird Chronicle", "Slaughterhouse-Five"] },
-    { label: "Manga", items: ["Tokyo Ghoul"] },
+    { label: "Manga", items: ["Tokyo Ghoul", "Three Days of Happiness"] },
     {
         label: "Anime",
         profile: ["myanimelist", "https://myanimelist.net/profile/raiinyzen"],

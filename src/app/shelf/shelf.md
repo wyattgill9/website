@@ -57,9 +57,10 @@
 # Nonfiction
 
 - **Breakneck: China's Quest to Engineer the Future** — _Dan Wang_ (2025)
-- **Deng Xiaoping and the Transformation of China** — _Ezra F. Vogel_ (2011)
+- **The Singapore Story** — _Lee Kuan Yew_ (1998)
 - **From Third World to First** — _Lee Kuan Yew_ (2000)
 - **Making China Modern** — _Klaus Mühlhahn_ (2019)
+- **Man and His Symbols** — _Carl G. Jung_ (1964)
 
 # Math
 

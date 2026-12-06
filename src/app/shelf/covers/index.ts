@@ -13,6 +13,7 @@ import se7en from "./se7en.jpg";
 import slaughterhouseFive from "./slaughterhouse-five.jpg";
 import theLastDaysOfSocrates from "./the-last-days-of-socrates.jpg";
 import theWindUpBirdChronicle from "./the-wind-up-bird-chronicle.jpg";
+import threeDaysOfHappiness from "./three-days-of-happiness.jpg";
 import tokyoGhoul from "./tokyo-ghoul.jpg";
 import violetEvergarden from "./violet-evergarden.jpg";
 
@@ -35,6 +36,7 @@ export const COVERS: Record<string, StaticImageData> = {
     "Slaughterhouse-Five": slaughterhouseFive,
     "The Last Days of Socrates": theLastDaysOfSocrates,
     "The Wind-Up Bird Chronicle": theWindUpBirdChronicle,
+    "Three Days of Happiness": threeDaysOfHappiness,
     "Tokyo Ghoul": tokyoGhoul,
     "Violet Evergarden": violetEvergarden,
 };
