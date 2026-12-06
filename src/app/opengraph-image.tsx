@@ -6,7 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
     return shareCard({
-        active: "fish",
+        active: "home",
         title: "Wyatt Gill",
         lines: ["Systems engineer in San Francisco.", "the carp that clears the gate becomes a dragon"],
     });
