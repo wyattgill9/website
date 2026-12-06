@@ -26,6 +26,8 @@ export interface Sim {
     click?(x: number, y: number): boolean;
     hit?(x: number, y: number): boolean;
     status?(): string;
+    /** Settles once the sim has what it needs to draw, for sims that load data. */
+    ready?: Promise<void>;
 }
 
 const INTERACTIVE = "a, button, input, textarea, select, label, [role='button'], [data-dragon-ignore]";
@@ -185,6 +187,8 @@ export default function SimCanvas({
         const settle = setTimeout(measure, 600);
         measure();
         schedule();
+        // Reduced motion paints one frame; once a loading sim has its data, paint that frame again.
+        sim.ready?.then(() => reduced.matches && schedule());
 
         return () => {
             cancelAnimationFrame(raf);
