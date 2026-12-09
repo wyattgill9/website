@@ -29,12 +29,11 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 note: "merged PRs to [indexable-inc/index](https://github.com/indexable-inc/index-bak)",
                 metric: "113 PRs",
                 bullets: [
-                    "**nix-cargo-unit**: every rustc unit is its own Nix derivation, so editing one crate rebuilds only that crate and its dependents. Wrote [RFC 0005](https://github.com/indexable-inc/index-bak/pull/688) to move it to dynamic derivations.",
-                    "**blast-radius**: a [PR check](https://github.com/indexable-inc/index-bak/pull/575) that reports how many CI derivations a change would rebuild.",
-                    "Retired Cachix and moved the repo’s binary cache to [cache.ix.dev](https://github.com/indexable-inc/index-bak/pull/1578); parallel CI checks with [nix-fast-build](https://github.com/indexable-inc/index-bak/pull/293).",
-                    "Cross-compiled [codex-rs Linux → macOS](https://github.com/indexable-inc/index-bak/pull/2690), replacing a **40–80 min** native Mac build.",
-                    "Rust Gmail client, CLI and a **25-tool** MCP server with a PyO3 binding ([#765](https://github.com/indexable-inc/index-bak/pull/765)); a document log on Iceberg ([#785](https://github.com/indexable-inc/index-bak/pull/785)); **22** Nix lint rules ([#1391](https://github.com/indexable-inc/index-bak/pull/1391)).",
-                    "Work on nox, a Rust implementation of Nix.",
+                    "Ran the company’s entire infrastructure as **100k+** lines of pure Nix: the build system, caching, CI and the cluster.",
+                    "Primary developer of nox, a Rust implementation of Nix.",
+                    "Developed numerous internal tools, like [blast-radius](https://github.com/indexable-inc/index-bak/pull/575).",
+                    "Worked on astlog, our own Datalog implementation that runs queries over ASTs.",
+                    "A [grep-able data lake](https://github.com/indexable-inc/index-bak/pull/785) of everything in the company, backed by Mixedbread: every developer’s chats, every document, every line of code, every Slack message.",
                 ],
             },
         ],
@@ -47,12 +46,12 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 title: "[HVM3](https://github.com/HigherOrderCO/HVM3) / [HVM3-Strict](https://github.com/HigherOrderCO-archive/HVM3-Strict)",
                 dates: "Jan – Jun 2025",
                 langs: ["c", "haskell"],
-                note: "HigherOrderCO (Bend / HVM runtime)",
+                note: "HigherOrderCO, the runtime behind Bend",
                 metric: "~400 MIPS",
                 bullets: [
-                    "**11** merged PRs to HVM3: macOS and Linux CI, a Linux allocation bug fixed by moving to mmap, the test and benchmark harness, the GHC 9.12 upgrade.",
-                    "Top contributor to HVM3-Strict (**59** commits, **9** merged PRs). Took the runtime from **98 → 127 MIPS** in merged PRs.",
-                    "Reached **~400 MIPS** single-threaded on x86 in [my fork](https://github.com/wyattgill9/HVM3-Strict) with 52/48-bit location packing, `extern inline` and core pinning.",
+                    "HVM3: **11** merged PRs. macOS and Linux CI, the test and benchmark harness, the GHC 9.12 upgrade, and a Linux allocation bug fixed by switching to mmap.",
+                    "HVM3-Strict: top contributor, **59** commits across **9** merged PRs, which took the runtime from **98 → 127 MIPS**.",
+                    "Pushed it to **~400 MIPS** single-threaded on x86 in [my fork](https://github.com/wyattgill9/HVM3-Strict), with 52/48-bit location packing, `extern inline` and core pinning.",
                 ],
             },
             {
@@ -61,16 +60,16 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 langs: ["rust", "typescript"],
                 note: "built on [tobi/walgit](https://github.com/tobi/walgit)",
                 bullets: [
-                    "Issues, pull requests, line-comment reviews and merging for a git server whose only durable state is an object-store bucket. All of it is stored as WAL events.",
-                    "Branches page and API, and the web UI theme.",
+                    "Added issues, pull requests, line-comment reviews and merging to walgit, a git server whose only durable state is an object-store bucket. All of it is stored as WAL events.",
+                    "Built the branches page and API, and the web UI theme.",
                 ],
             },
             {
                 title: "Other contributions",
                 bullets: [
-                    "[verlet-kernel](https://github.com/emotionscientific/verlet-kernel): **13** merged PRs, #2 contributor. [Found 53 of 2,635 tests](https://github.com/emotionscientific/verlet-kernel/pull/176) failing in the devshell while CI was green, and got it to **0**.",
+                    "[verlet-kernel](https://github.com/emotionscientific/verlet-kernel): #2 contributor, **13** merged PRs. CI was green while **53** of 2,635 tests failed in the devshell; [got that to 0](https://github.com/emotionscientific/verlet-kernel/pull/176).",
                     "[psyclyx/fix](https://github.com/psyclyx/fix): replaced an insertion sort with an [O(n log n) stable block sort](https://github.com/psyclyx/fix/pull/22).",
-                    "[rawgrep](https://github.com/rakivo/rawgrep): nixpkg, CI and a [flake restructure](https://github.com/rakivo/rawgrep/pull/33).",
+                    "[rawgrep](https://github.com/rakivo/rawgrep): Nix packaging, CI and a [flake restructure](https://github.com/rakivo/rawgrep/pull/33).",
                     "[Awesome-Ghostty](https://github.com/wyattgill9/Awesome-Ghostty): maintain the fork (**104★**) and merge community PRs.",
                 ],
             },
@@ -84,9 +83,8 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 title: "[lean-helix-view](https://github.com/wyattgill9/lean-helix-view)",
                 dates: "Jun – Oct 2026",
                 langs: ["rust"],
-                metric: "6★",
                 bullets: [
-                    "A Lean 4 goal view for Helix in a terminal pane. No changes to Helix or Lean: a transparent LSP proxy watches cursor positions, asks Lean for goals, and sends them to a TUI over a Unix socket.",
+                    "Lean 4 goals for Helix, shown in a terminal pane. Needs no changes to Helix or Lean: a transparent LSP proxy tracks the cursor, asks Lean for the goals there, and sends them to a TUI over a Unix socket.",
                 ],
             },
             {
@@ -94,15 +92,15 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 dates: "Jul – Aug 2026",
                 langs: ["rust"],
                 bullets: [
-                    "bincache: a self-hosted Nix binary cache speaking the standard substituter protocol. io_uring, one shard per core.",
-                    "selene: a shard-per-core backend framework, a Rust rewrite of the core of [helio](https://github.com/romange/helio) (the C++ framework under DragonflyDB).",
+                    "**bincache**: a self-hosted Nix binary cache that speaks the standard substituter protocol, built on io_uring with one shard per core.",
+                    "**selene**: a shard-per-core backend framework, rewriting the core of [helio](https://github.com/romange/helio) (the C++ framework under DragonflyDB) in Rust.",
                 ],
             },
             {
-                title: "Smaller tools",
+                title: "Small tools",
                 bullets: [
-                    "[rust-nix-template](https://github.com/wyattgill9/rust-nix-template): Rust + Nix workspace template, adopted by verlet-kernel, rawgrep and walgit.",
-                    "[gif it](https://wyattgill.com/discord_gif_website/): image or video to a Discord-sized GIF, entirely in the browser.",
+                    "[rust-nix-template](https://github.com/wyattgill9/rust-nix-template): a Rust + Nix workspace template, used by verlet-kernel, rawgrep and walgit.",
+                    "[gif it](https://wyattgill.com/discord_gif_website/): turns an image or video into a Discord-sized GIF, entirely in the browser.",
                     "[nix-config](https://github.com/wyattgill9/nix-config): my NixOS setup.",
                 ],
             },
@@ -117,24 +115,22 @@ const SECTIONS: { id: string; label: string; projects: Project[] }[] = [
                 dates: "Oct – Dec 2024",
                 langs: ["rust"],
                 bullets: [
-                    "A Kafka-style peer-to-peer message broker. Started as my [proof of concept](https://github.com/wyattgill9/rafka_PoC), merged into the shared repo, where I’m the top contributor alongside ~5 others.",
+                    "A Kafka-style peer-to-peer message broker. It started as my [proof of concept](https://github.com/wyattgill9/rafka_PoC), which was merged into the shared repo; I’m the top contributor of about six.",
                 ],
             },
             {
                 title: "Trading systems",
                 langs: ["zig", "c++", "rust"],
-                metric: "2.7M ins/s",
                 bullets: [
-                    "[zig-ob](https://github.com/wyattgill9/zig-ob): ITCH-compliant L3 order book in Zig with a comptime protocol parser.",
-                    "[cpp-orderbook](https://github.com/wyattgill9/cpp-orderbook): the same in C++.",
-                    "[kv_store](https://github.com/wyattgill9/kv_store): SPSC-queue key-value store, **~2.7M inserts/s**.",
+                    "[zig-ob](https://github.com/wyattgill9/zig-ob): an ITCH-compliant L3 order book in Zig, with a comptime protocol parser.",
+                    "[cpp-orderbook](https://github.com/wyattgill9/cpp-orderbook): the same order book in C++.",
+                    "[kv_store](https://github.com/wyattgill9/kv_store): a key-value store on an SPSC queue, **~2.7M inserts/s**.",
                 ],
             },
             {
-                title: "Small things",
-                metric: "92 B",
+                title: "Small projects",
                 bullets: [
-                    "[NAND_MACHINE](https://github.com/wyattgill9/NAND_MACHINE): a 64-bit computer from NAND gates that computes Fibonacci.",
+                    "[NAND_MACHINE](https://github.com/wyattgill9/NAND_MACHINE): a 64-bit computer built from NAND gates that computes Fibonacci numbers.",
                     "[1MFC](https://github.com/wyattgill9/1MFC): a contest I ran for the fastest F(1,000,000) in Rust.",
                     "[rbaduk](https://github.com/wyattgill9/rbaduk): a Go board in **92 bytes**.",
                     "[rust-tsdb](https://github.com/wyattgill9/rust-tsdb): time-series storage with Gorilla compression.",
@@ -185,10 +181,9 @@ export default function Projects() {
             <Container as="main" className="pb-24 pt-28 font-geistMono text-[14px] leading-[1.7]">
                 <h1 className="text-[15px]">Projects</h1>
                 <nav aria-label="Sections" className="mb-14 mt-2 flex flex-wrap gap-x-4 text-[12px]">
-                    {SECTIONS.map(({ id, label, projects }) => (
+                    {SECTIONS.map(({ id, label }) => (
                         <a key={id} href={`#${id}`} className="opacity-50 transition-opacity hover:opacity-100">
                             {label}
-                            <span className="ml-1.5 tabular-nums opacity-60">{projects.length}</span>
                         </a>
                     ))}
                 </nav>
