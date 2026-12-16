@@ -15,50 +15,63 @@ function load() {
         .split(/\n\s*\n/)
         .map((block) => {
             const lines = block.split("\n").map((line) => line.replace(/^>\s?/, "").trim());
-            return {
-                text: lines.filter((line) => line && !line.startsWith("— ")),
-                by: lines.find((line) => line.startsWith("— "))?.slice(2),
-            };
+            // `**name** · where it's from`: the name, then the rest under it.
+            const [who, ...from] =
+                lines
+                    .find((line) => line.startsWith("— "))
+                    ?.slice(2)
+                    .split(" · ") ?? [];
+            return { text: lines.filter((line) => line && !line.startsWith("— ")), who, from: from.join(" · ") };
         })
         .filter(({ text }) => text.length);
 }
 
+/** A list of rows split by hairlines, quote on the left, who said it in a narrow column on the right. */
 export default function Quotes() {
     const quotes = load();
     return (
         <div className="min-h-screen w-full bg-background text-foreground">
             <TopNav solid />
-            <Container as="main" className="pb-32 pt-28 font-geistMono text-[14px] leading-[1.7]">
-                <h1 className="text-[15px]">Quotes</h1>
-                <p className="mb-20 mt-2 text-[12px] opacity-50">
-                    lines that stuck <span className="ml-1.5 tabular-nums opacity-60">{quotes.length}</span>
-                </p>
-                <ol className="flex max-w-[44rem] flex-col gap-20">
-                    {quotes.map(({ text, by }, i) => (
+            <Container as="main" className="pb-40 pt-28 lg:pt-36">
+                <header className="flex max-w-[52rem] items-baseline justify-between pb-6 font-geistMono text-[12px] uppercase tracking-[0.12em]">
+                    <h1 className="opacity-60">Quotes</h1>
+                    <span className="tabular-nums opacity-30">{String(quotes.length).padStart(2, "0")}</span>
+                </header>
+                <ol className="flex max-w-[52rem] flex-col divide-y divide-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)] border-t border-[color-mix(in_srgb,var(--foreground-color)_10%,transparent)]">
+                    {quotes.map(({ text, who, from }) => (
                         <li
                             key={text.join()}
-                            style={{ animationDelay: `${i * 90}ms` }}
-                            className="grid grid-cols-[2.5rem_minmax(0,1fr)] fill-mode-backwards motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-700 lg:grid-cols-[4rem_minmax(0,1fr)]"
+                            className="grid gap-y-5 py-10 md:grid-cols-[minmax(0,1fr)_13rem] md:gap-x-12 lg:py-12"
                         >
-                            <span className="pt-[0.35em] text-[12px] tabular-nums opacity-40">
-                                {String(i + 1).padStart(2, "0")}
-                            </span>
-                            <div>
-                                {/* Same voice as the home page's quote; mono has no italic, so dimmed lines stay upright. */}
-                                <blockquote className="text-[17px] lowercase leading-[1.6] tracking-[-0.01em] [text-wrap:pretty] lg:text-[20px] [&_em]:not-italic">
-                                    {text.map((line) => (
-                                        <p key={line}>
+                            {/* The translation reads first; an _italic_ line (the original language) sits under it, smaller and dimmed. */}
+                            <blockquote className="font-geistSans [text-wrap:pretty] [&_em]:not-italic">
+                                {text.map((line) =>
+                                    /^_.*_$/.test(line) ? (
+                                        <p key={line} className="mt-3 text-[15px] leading-[1.5] opacity-[.45]">
+                                            {line.slice(1, -1)}
+                                        </p>
+                                    ) : (
+                                        <p
+                                            key={line}
+                                            className="text-[21px] font-medium leading-[1.35] tracking-[-0.015em] lg:text-[24px]"
+                                        >
                                             <InlineMd text={line} />
                                         </p>
-                                    ))}
-                                </blockquote>
-                                {by && (
-                                    <p className="mt-5 text-[12px] text-[color-mix(in_srgb,var(--foreground-color)_70%,transparent)]">
-                                        <span className="opacity-40">— </span>
-                                        <InlineMd text={by} />
-                                    </p>
+                                    )
                                 )}
-                            </div>
+                            </blockquote>
+                            {who && (
+                                <footer className="font-geistMono text-[12px] leading-[1.6] md:pt-[0.55em]">
+                                    <p>
+                                        <InlineMd text={who} />
+                                    </p>
+                                    {from && (
+                                        <p className="mt-1 opacity-[.45]">
+                                            <InlineMd text={from} />
+                                        </p>
+                                    )}
+                                </footer>
+                            )}
                         </li>
                     ))}
                 </ol>
