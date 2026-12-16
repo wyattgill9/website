@@ -3,5 +3,6 @@ export const LINKS = [
     { label: "home", href: "/" },
     { label: "projects", href: "/projects" },
     { label: "shelf", href: "/shelf" },
+    { label: "quotes", href: "/quotes" },
     // { label: "scratch", href: "/scratch" },
 ];
