@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "motion/react";
+import { useState } from "react";
 import { useGlobal } from "../../context-providers/global-provider";
 import Container from "./container";
 import { SOURCES } from "../data/sources";
@@ -75,21 +76,71 @@ const desktopPage = (epigraph: React.ReactNode) => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3, delay: 0.2 }}
             >
-                <h1>Wyatt Gill.</h1>
-                <p>
-                    Systems engineer in San Francisco, most recently @ <Mention source="ix">ix.dev</Mention>.
-                </p>
-                <p>
-                    <Mention source="rust">Rust</Mention> and <Mention source="cpp">C++</Mention> on{" "}
-                    <Mention source="nixos">NixOS</Mention>, with <Mention source="helix">Helix</Mention> +{" "}
-                    <Mention source="tmux">tmux</Mention>.
-                </p>
-                <p>
-                    Favorite paper: <Mention source="raft">Raft</Mention>.
-                </p>
+                <Bio />
                 <Socials className="mt-[1.5vh]" />
             </motion.div>
         </Container>
+    );
+};
+
+/** One line each for mind, body and hands, left unlabelled. */
+const PURSUITS = [
+    ["mandarin", "code", "weiqi", "reading"],
+    ["gym", "golf", "mountains"],
+    ["guitar", "balisong"],
+];
+
+/** The name, then three lines about work; the name is a link that swaps them for three lines of pursuits. */
+const Bio = ({ className }: { className?: string }) => {
+    const [pursuits, setPursuits] = useState(false);
+    return (
+        <>
+            <h1>
+                <button
+                    type="button"
+                    aria-expanded={pursuits}
+                    onClick={() => setPursuits(!pursuits)}
+                    className={UNDERLINE}
+                >
+                    Wyatt Gill
+                </button>
+                .
+            </h1>
+            <motion.div
+                key={String(pursuits)}
+                className={className}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25 }}
+            >
+                {pursuits ? (
+                    PURSUITS.map((line) => (
+                        <p key={line[0]}>
+                            {line.map((p, i) => (
+                                <span key={p}>
+                                    {i > 0 && <span className="opacity-40"> · </span>}
+                                    {p}
+                                </span>
+                            ))}
+                        </p>
+                    ))
+                ) : (
+                    <>
+                        <p>
+                            Systems engineer in San Francisco, most recently @ <Mention source="ix">ix.dev</Mention>.
+                        </p>
+                        <p>
+                            <Mention source="rust">Rust</Mention> and <Mention source="cpp">C++</Mention> on{" "}
+                            <Mention source="nixos">NixOS</Mention>, with <Mention source="helix">Helix</Mention> +{" "}
+                            <Mention source="tmux">tmux</Mention>.
+                        </p>
+                        <p>
+                            Favorite paper: <Mention source="raft">Raft</Mention>.
+                        </p>
+                    </>
+                )}
+            </motion.div>
+        </>
     );
 };
 
@@ -123,18 +174,7 @@ const mobilePage = (epigraph: React.ReactNode) => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3, delay: 0.2 }}
             >
-                <h1>Wyatt Gill.</h1>
-                <p>
-                    Systems engineer in San Francisco, most recently @ <Mention source="ix">ix.dev</Mention>.
-                </p>
-                <p>
-                    <Mention source="rust">Rust</Mention> and <Mention source="cpp">C++</Mention> on{" "}
-                    <Mention source="nixos">NixOS</Mention>, with <Mention source="helix">Helix</Mention> +{" "}
-                    <Mention source="tmux">tmux</Mention>.
-                </p>
-                <p>
-                    Favorite paper: <Mention source="raft">Raft</Mention>.
-                </p>
+                <Bio className="flex flex-col gap-3" />
                 <Socials className="mt-2" />
             </motion.div>
         </Container>
