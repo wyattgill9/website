@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Container from "../components/container";
 import InlineMd from "../components/inline-md";
 import TopNav from "../components/top-nav";
+import Chengyu from "./chengyu";
 
 export const metadata: Metadata = { title: "Quotes" };
 
@@ -46,6 +47,7 @@ export default function Quotes() {
                         </li>
                     ))}
                 </ul>
+                <Chengyu />
             </Container>
         </div>
     );
