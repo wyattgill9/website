@@ -72,12 +72,12 @@ const FAVORITES: { label: string; profile?: [string, string]; items: string[] }[
     {
         label: "Anime",
         profile: ["myanimelist", "https://myanimelist.net/profile/raiinyzen"],
-        items: ["Fate series", "86", "Re:Zero", "Violet Evergarden", "Darling in the Franxx"],
+        items: ["Fate series", "86", "Re:Zero", "Violet Evergarden", "Neon Genesis Evangelion"],
     },
     {
         label: "Film",
         profile: ["letterboxd", "https://letterboxd.com/Wyatt_G/"],
-        items: ["Parasite", "No Country for Old Men", "Se7en"],
+        items: ["Memories of Murder", "No Country for Old Men", "Apocalypse Now"],
     },
     { label: "TV", items: ["Chernobyl"] },
     { label: "Game", items: ["NieR: Automata"] },
