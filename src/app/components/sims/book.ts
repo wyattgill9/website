@@ -12,7 +12,8 @@ import { createBookEngine, type Clip, type Order, type Side } from "./book-engin
 type Trade = { price: number; shares: number; buy: boolean; ns: number; hidden: boolean; mine: boolean };
 type Engine = ReturnType<typeof createBookEngine>;
 
-const dollars = (ticks: number) => (ticks / 100).toFixed(ticks % 1 ? 3 : 2);
+/** A side swept clean has no best price for a moment, so it reads as a dash. */
+const dollars = (ticks: number) => (Number.isFinite(ticks) ? (ticks / 100).toFixed(ticks % 1 ? 3 : 2) : "–");
 /** Nanoseconds since midnight as h:mm:ss, or m:ss.mmm for the tape. */
 const clock = (ns: number, tape = false) => {
     const ms = Math.floor(ns / 1e6);

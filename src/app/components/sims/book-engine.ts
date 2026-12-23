@@ -7,11 +7,15 @@
  * - Messages are ITCH's: A add, E executed, X partial cancel, D delete, U replace (new reference number, back of the
  *   queue), P a trade against a non-displayed order, which prints without touching the book.
  * - A visitor's sweep takes real orders out of the book; when the clip later fills or cancels one of them, that
- *   message finds nothing and is skipped. What's left is always a subset of the real book, so it never crosses.
+ *   message finds nothing and is skipped.
+ * - A sweep also moves the market: every later message is priced off where it left the touch, or the real flow would
+ *   refill the old prices within a tenth of a second. An arriving order that now crosses one still resting at its old
+ *   price trades with it, so the book never crosses.
  */
 
 export type Side = "B" | "S";
-export type Order = { ref: number; side: Side; price: number; shares: number; born: number };
+/** `shift` is how far visitors had moved the market when it arrived, already in `price`. */
+export type Order = { ref: number; side: Side; price: number; shares: number; born: number; shift: number };
 /** A trade for the tape. `side` is the resting order's, so the aggressor is the other; a P print's side is moot. */
 export type Msg = { ns: number; type: "E" | "P"; side: Side; shares: number; price: number };
 /** For the renderer: a fill, where it happened. offset is shares ahead of it in the queue. */
@@ -46,6 +50,7 @@ export function createBookEngine(clip: Clip) {
     let clock = 0; // seconds into the clip
     let next = 0; // the next message to play…
     let nextAt = 0; // …and when, in clip seconds
+    let shift = 0; // ticks visitors have moved the market, added to every price the clip sends
     const stats = { lastTrade: null as null | { price: number; side: Side; at: number } };
 
     const book = (s: Side) => (s === "B" ? bids : asks);
@@ -60,8 +65,15 @@ export function createBookEngine(clip: Clip) {
         if (feed.length > FEED_KEEP) feed.splice(0, feed.length - FEED_KEEP);
     };
 
-    const add = (ref: number, side: Side, price: number, shares: number, born: number) => {
-        const o: Order = { ref, side, price, shares, born };
+    /** An order from the clip arrives: trades with anything it crosses, and the rest joins the queue. */
+    const add = (ref: number, side: Side, clipPrice: number, shares: number, born: number) => {
+        const price = clipPrice + shift;
+        const other: Side = side === "B" ? "S" : "B";
+        // Only a shifted market can cross.
+        for (let p = best(other); shares > 0 && (side === "B" ? p <= price : p >= price); p = best(other))
+            shares -= exec(book(other).get(p)![0], shares, p, born);
+        if (!shares) return;
+        const o: Order = { ref, side, price, shares, born, shift };
         refs.set(ref, o);
         const q = book(side).get(price);
         if (q) q.push(o);
@@ -96,11 +108,11 @@ export function createBookEngine(clip: Clip) {
     };
 
     const play = (m: ClipMsg, at: number) => {
-        if (m[1] === "P") return emit({ type: "P", side: "B", shares: m[2], price: m[3] }, at);
+        if (m[1] === "P") return emit({ type: "P", side: "B", shares: m[2], price: m[3] + shift }, at);
         if (m[1] === "A") return add(m[2], m[3], m[5], m[4], at);
         const o = refs.get(m[2]);
         if (!o) return; // a visitor already took it
-        if (m[1] === "E") exec(o, m[3], m[4], at);
+        if (m[1] === "E") exec(o, m[3], m[4] + o.shift, at);
         else if (m[1] === "D") remove(o);
         else if (m[1] === "U") {
             remove(o);
@@ -135,7 +147,8 @@ export function createBookEngine(clip: Clip) {
 
     /**
      * A marketable order of `shares` from `side` (B buys, lifting asks): fills resting orders oldest-first, but no
-     * more than BAND ticks through the book, like a marketable limit or an exchange price band would stop it.
+     * more than BAND ticks through the book, like a marketable limit or an exchange price band would stop it. The
+     * market then stays as far along as the sweep pushed it.
      */
     const sweep = (side: Side, shares: number) => {
         const passive: Side = side === "B" ? "S" : "B";
@@ -150,6 +163,7 @@ export function createBookEngine(clip: Clip) {
             done.cost += fill * price;
             done.levels.add(price);
         }
+        if (done.shares) shift += (side === "B" ? 1 : -1) * Math.min(BAND, Math.abs(best(passive) - first));
         return done;
     };
 

@@ -31,4 +31,18 @@ console.log({
     oneTickSpread: `${((oneTick / steps) * 100).toFixed(1)}%`,
 });
 assert.ok(trades / (clip.seconds * 2) > 10, "the clip should trade steadily");
+
+// A visitor's trade moves the market and it stays moved, against the same clip left alone.
+for (const side of ["B", "S"] as const) {
+    const [traded, control] = [createBookEngine(clip), createBookEngine(clip)];
+    const run = (seconds: number) => {
+        for (let i = 0; i < seconds / DT; i++) for (const b of [traded, control]) b.step(DT);
+    };
+    const mid = (b: typeof e) => (b.best("B") + b.best("S")) / 2;
+    run(10);
+    traded.sweep(side, 10_000); // enough to clear the touch
+    run(10);
+    const moved = (mid(traded) - mid(control)) * (side === "B" ? 1 : -1);
+    assert.ok(moved >= 1, `a ${side} sweep should still show 10 s later, moved ${moved} ticks`);
+}
 console.log("book engine ok");
