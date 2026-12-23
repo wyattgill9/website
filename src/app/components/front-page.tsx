@@ -6,10 +6,10 @@ import Container from "./container";
 import { SOURCES } from "../data/sources";
 
 const SOCIALS = [
+    { label: "email", href: "mailto:wyattgill01@outlook.com" },
     { label: "github", href: "https://github.com/wyattgill9" },
     { label: "linkedin", href: "https://www.linkedin.com/in/wyatt-gill-17380b323/" },
     { label: "x", href: "https://x.com/WyattGill_" },
-    { label: "email", href: "mailto:wyattgill01@outlook.com" },
     { label: "spotify", href: "https://open.spotify.com/user/31m3ssoq4vnipec7zglk2quiauaq" },
     { label: "steam", href: "https://steamcommunity.com/id/rainyzen" },
 ];
