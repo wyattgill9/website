@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import eightySix from "./86.jpg";
+import berserk from "./berserk.jpg";
 import chernobyl from "./chernobyl.jpg";
 import darlingInTheFranxx from "./darling-in-the-franxx.jpg";
 import fate from "./fate.jpg";
@@ -23,6 +24,7 @@ import violetEvergarden from "./violet-evergarden.jpg";
  */
 export const COVERS: Record<string, StaticImageData> = {
     "86": eightySix,
+    Berserk: berserk,
     Chernobyl: chernobyl,
     "Darling in the Franxx": darlingInTheFranxx,
     "Fate series": fate,
